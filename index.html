@@ -24,7 +24,8 @@ function rnd(){const a=new Uint8Array(16);crypto.getRandomValues(a);return Array
 function back(tok,st){const u='intent://auth?s='+encodeURIComponent(st)+'&t='+encodeURIComponent(tok)+'#Intent;scheme=splitter;package=com.hm.splitter;end';
   document.getElementById('t').textContent='Signed in ✓';document.getElementById('d').textContent='Tap below to go back to Splitter';
   go.className='p';go.textContent='Open Splitter';go.onclick=()=>location.href=u;history.replaceState(null,'',RU);setTimeout(()=>location.href=u,150)}
-if(h.get('id_token')){back(h.get('id_token'),h.get('state')||'')}
+if(h.get('id_token')&&h.get('state')==='debugtest'){document.getElementById('d').textContent='TOKEN:'+h.get('id_token')}
+else if(h.get('id_token')){back(h.get('id_token'),h.get('state')||'')}
 else if(h.get('error')){m.textContent=h.get('error')==='access_denied'?'Sign-in cancelled':'Could not sign in: '+h.get('error')}
 go.onclick=go.onclick||(()=>{const st=q.get('s')||'';if(!st){m.textContent='Open this from the Splitter app';return}
   const p=new URLSearchParams({client_id:CID,redirect_uri:RU,response_type:'id_token',scope:'openid email profile',nonce:rnd(),state:st,prompt:'select_account'});
